@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Down Syndrome — Genetic Counsellor Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060b18;--acc:#00d4be;--acc2:#4da8ff;--acc3:#ff6b9d;
+  --txt:#dce8f5;--dim:#7d94b8;--border:rgba(0,212,190,.15);
+  --card:rgba(255,255,255,.04);--hf:'Cormorant Garamond',serif;--bf:'Jost',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--bf)}
+
+/* ─── TOOLBAR ─── */
+#tb{
+  position:fixed;top:0;left:0;right:0;height:50px;
+  background:rgba(6,11,24,.97);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:6px;padding:0 14px;z-index:9999;
+  backdrop-filter:blur(16px);flex-wrap:nowrap;overflow-x:auto;
+}
+#tb::-webkit-scrollbar{height:3px}
+#tb::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.tl{font-size:10px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.tsep{width:1px;height:26px;background:var(--border);margin:0 4px;flex-shrink:0}
+.tsel,.tinp{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--txt);
+  font-family:var(--bf);font-size:13px;padding:3px 8px;border-radius:6px;
+  cursor:pointer;outline:none;height:30px;flex-shrink:0;
+}
+.tsel:focus,.tinp:focus{border-color:var(--acc)}
+.tsz{width:50px;text-align:center}
+.tbtn{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--txt);
+  width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;font-size:13px;font-family:var(--bf);
+  font-weight:600;transition:all .15s;flex-shrink:0;
+}
+.tbtn:hover,.tbtn.on{background:rgba(0,212,190,.15);border-color:var(--acc);color:var(--acc)}
+.tcol{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
+  padding:2px;background:none;cursor:pointer;flex-shrink:0;overflow:hidden}
+.tcol input[type=color]{width:100%;height:100%;border:none;cursor:pointer;
+  background:none;padding:0;appearance:none;border-radius:4px}
+.tinfo{margin-left:auto;font-size:11px;color:var(--dim);font-style:italic;white-space:nowrap}
+
+/* ─── SLIDESHOW ─── */
+#ss{position:fixed;top:50px;left:0;right:0;bottom:50px;overflow:hidden}
+
+/* ─── SLIDES ─── */
+.slide{
+  position:absolute;inset:0;padding:44px 68px 32px;
+  display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;pointer-events:none;
+  background:linear-gradient(140deg,#070d1e 0%,#0b1330 55%,#07111e 100%);
+}
+.slide::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 45% 45% at 90% 10%,rgba(0,212,190,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 35% at 5% 90%,rgba(77,168,255,.06) 0%,transparent 70%);
+}
+.slide>*{position:relative;z-index:1}
+.slnum{
+  position:absolute;right:56px;bottom:18px;font-family:var(--hf);font-size:130px;
+  font-weight:700;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none;z-index:0;
+}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.btxt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1.stitle{font-family:var(--hf);font-size:48px;font-weight:600;color:var(--txt);line-height:1.05;margin-bottom:18px;letter-spacing:-.01em}
+.aline{width:56px;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;margin-bottom:24px}
+.sbody{flex:1;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ssub{font-family:var(--bf);font-size:15px;font-weight:300;color:var(--dim);line-height:1.6;margin-bottom:16px}
+/* editables */
+[contenteditable]{outline:none;border-radius:3px;min-height:1em;transition:box-shadow .15s}
+[contenteditable]:focus{box-shadow:0 0 0 2px rgba(0,212,190,.3)}
+[contenteditable]:hover:not(:focus){box-shadow:0 0 0 1px rgba(0,212,190,.18)}
+/* bullets */
+ul.bl{list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.bl li{display:flex;align-items:flex-start;gap:11px;font-size:15px;line-height:1.55}
+ul.bl li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:7px;flex-shrink:0}
+/* two col */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.ctitle{font-family:var(--hf);font-size:20px;font-weight:600;color:var(--acc);margin-bottom:12px}
+/* stats */
+.srow{display:flex;gap:14px;margin-bottom:18px}
+.sbox{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.snum{font-family:var(--hf);font-size:34px;font-weight:700;color:var(--acc);display:block;line-height:1}
+.slabel{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.4}
+/* cite */
+.c{font-size:10px;color:var(--acc);vertical-align:super;font-weight:600;letter-spacing:.02em}
+/* hr */
+.hr{height:1px;background:var(--border);margin:12px 0}
+/* inherit cards */
+.icards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.icard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.icard.a::before{background:var(--acc)}.icard.b::before{background:var(--acc2)}.icard.c::before{background:var(--acc3)}
+.ipct{font-family:var(--hf);font-size:44px;font-weight:700;color:var(--acc);line-height:1;margin-bottom:3px}
+.icard.b .ipct{color:var(--acc2)}.icard.c .ipct{color:var(--acc3)}
+.iname{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.idesc{font-size:12px;font-weight:300;color:var(--dim);line-height:1.5}
+/* protein cards */
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.pcard.a{border-color:rgba(0,212,190,.3)}.pcard.b{border-color:rgba(77,168,255,.3)}
+.pname{font-family:var(--hf);font-size:26px;font-weight:700;margin-bottom:2px}
+.pcard.a .pname{color:var(--acc)}.pcard.b .pname{color:var(--acc2)}
+.pfull{font-size:11px;color:var(--dim);margin-bottom:12px;font-style:italic}
+/* references */
+#s13 .sbody{overflow-y:auto}
+#s13 .sbody::-webkit-scrollbar{width:5px}
+#s13 .sbody::-webkit-scrollbar-thumb{background:rgba(0,212,190,.25);border-radius:3px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:3px 28px}
+.ri{font-size:11px;color:var(--dim);line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.rn{color:var(--acc);font-weight:600;font-size:10px}
+
+/* ─── TITLE SLIDE ─── */
+#s1{justify-content:center;padding:60px 80px}
+#s1 .mt{font-family:var(--hf);font-size:80px;font-weight:700;line-height:.95;color:var(--txt);letter-spacing:-.02em;margin-bottom:8px}
+#s1 .ms{font-family:var(--hf);font-size:26px;font-weight:300;font-style:italic;color:var(--acc);margin-bottom:28px}
+#s1 .mm{font-size:14px;font-weight:300;color:var(--dim);line-height:1.9}
+
+/* ─── NAV ─── */
+#nav{
+  position:fixed;bottom:0;left:0;right:0;height:50px;
+  background:rgba(6,11,24,.97);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;z-index:9999;backdrop-filter:blur(16px);
+}
+.nbtn{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--txt);
+  height:30px;padding:0 14px;border-radius:7px;cursor:pointer;font-family:var(--bf);
+  font-size:13px;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .15s;
+}
+.nbtn:hover{background:rgba(0,212,190,.12);border-color:var(--acc);color:var(--acc)}
+.nbtn:disabled{opacity:.28;cursor:not-allowed}
+.nctr{font-size:13px;color:var(--dim);font-weight:500;min-width:80px;text-align:center}
+.dots{display:flex;gap:5px;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--dim);cursor:pointer;transition:all .2s;opacity:.4}
+.dot.on{width:18px;border-radius:3px;background:var(--acc);opacity:1}
+
+/* ─── FLOW STEPS ─── */
+.fstep{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.fdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.fstep.last{background:rgba(0,212,190,.07);border-color:rgba(0,212,190,.25)}
+.fstep.last2{background:rgba(77,168,255,.07);border-color:rgba(77,168,255,.25)}
+.farrow{font-size:18px;color:var(--border);margin:1px 0 1px 8px;line-height:1}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOOLBAR ═══ -->
+<div id="tb">
+  <span class="tl">Font</span>
+  <select class="tsel" id="t-font" style="width:148px" title="Font Family">
+    <option value="'Cormorant Garamond',serif">Cormorant Garamond</option>
+    <option value="'Jost',sans-serif">Jost</option>
+    <option value="Georgia,serif">Georgia</option>
+    <option value="'Times New Roman',serif">Times New Roman</option>
+    <option value="Arial,sans-serif">Arial</option>
+    <option value="'Courier New',monospace">Courier New</option>
+  </select>
+  <div class="tsep"></div>
+  <span class="tl">Size</span>
+  <button class="tbtn" id="t-sm">−</button>
+  <input class="tinp tsz" type="number" id="t-sz" value="16" min="8" max="120">
+  <button class="tbtn" id="t-lg">+</button>
+  <div class="tsep"></div>
+  <button class="tbtn" id="t-b" title="Bold"><b>B</b></button>
+  <button class="tbtn" id="t-i" title="Italic"><i>I</i></button>
+  <button class="tbtn" id="t-u" title="Underline"><u>U</u></button>
+  <div class="tsep"></div>
+  <span class="tl">Color</span>
+  <div class="tcol" title="Text Color"><input type="color" id="t-c" value="#dce8f5"></div>
+  <div class="tsep"></div>
+  <button class="tbtn" id="t-al" title="Align Left" style="font-size:16px">⬅</button>
+  <button class="tbtn" id="t-ac" title="Align Center" style="font-size:16px">⬛</button>
+  <span class="tinfo">Click any text to edit &nbsp;·&nbsp; Arrow keys navigate slides</span>
+</div>
+
+<!-- ═══ SLIDESHOW ═══ -->
+<div id="ss">
+
+<!-- ─── SLIDE 1: TITLE ─── -->
+<div class="slide" id="s1">
+  <div class="slnum">01</div>
+  <!-- DNA helix decoration -->
+  <svg style="position:absolute;right:80px;top:50%;transform:translateY(-50%);opacity:.32;pointer-events:none" width="200" height="340" viewBox="0 0 200 340" fill="none">
+    <path d="M55 10 C55 10,115 42,115 85 C115 128,55 160,55 203 C55 246,115 278,115 321" stroke="rgba(0,212,190,.7)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M145 10 C145 10,85 42,85 85 C85 128,145 160,145 203 C145 246,85 278,85 321" stroke="rgba(77,168,255,.7)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="55" y1="28" x2="145" y2="28" stroke="rgba(255,255,255,.12)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="70" y1="62" x2="130" y2="62" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="100" y1="96" x2="100" y2="96" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="68" y1="128" x2="132" y2="128" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="55" y1="162" x2="145" y2="162" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="68" y1="196" x2="132" y2="196" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="70" y1="260" x2="130" y2="260" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <line x1="55" y1="296" x2="145" y2="296" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+    <circle cx="55" cy="28" r="4" fill="rgba(0,212,190,.8)"/><circle cx="145" cy="28" r="4" fill="rgba(77,168,255,.8)"/>
+    <circle cx="70" cy="62" r="4" fill="rgba(0,212,190,.7)"/><circle cx="130" cy="62" r="4" fill="rgba(77,168,255,.7)"/>
+    <circle cx="68" cy="128" r="4" fill="rgba(0,212,190,.7)"/><circle cx="132" cy="128" r="4" fill="rgba(77,168,255,.7)"/>
+    <circle cx="55" cy="162" r="4" fill="rgba(0,212,190,.8)"/><circle cx="145" cy="162" r="4" fill="rgba(77,168,255,.8)"/>
+    <circle cx="68" cy="196" r="4" fill="rgba(0,212,190,.7)"/><circle cx="132" cy="196" r="4" fill="rgba(77,168,255,.7)"/>
+    <circle cx="70" cy="260" r="4" fill="rgba(0,212,190,.7)"/><circle cx="130" cy="260" r="4" fill="rgba(77,168,255,.7)"/>
+    <circle cx="55" cy="296" r="4" fill="rgba(0,212,190,.8)"/><circle cx="145" cy="296" r="4" fill="rgba(77,168,255,.8)"/>
+  </svg>
+  <div style="max-width:580px;margin-top:30px">
+    <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Molecular Genetics Unit · SBI4U</span></div>
+    <div class="mt" contenteditable="true">Down<br>Syndrome</div>
+    <div class="ms" contenteditable="true">A Genetic Counsellor's Overview</div>
+    <div class="aline"></div>
+    <div class="mm" contenteditable="true">Presented by: [Your Name]<br>Course: SBI4U — Grade 12 Biology<br>[Date]</div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 2: WHAT IS DOWN SYNDROME? ─── -->
+<div class="slide" id="s2">
+  <div class="slnum">02</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Introduction</span></div>
+  <h1 class="stitle" contenteditable="true">What is Down Syndrome?</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="tc">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <ul class="bl">
+          <li contenteditable="true">Formally known as <strong>Trisomy 21</strong> — the most common chromosomal disorder in humans <span class="c">[1]</span></li>
+          <li contenteditable="true">First described clinically by British physician <strong>John Langdon Down</strong> in <strong>1866</strong></li>
+          <li contenteditable="true">Chromosomal basis discovered by French geneticist <strong>Jérôme Lejeune</strong> in <strong>1959</strong> — individuals carry an extra copy of chromosome 21 <span class="c">[3]</span></li>
+          <li contenteditable="true">Results in <strong>47 chromosomes</strong> instead of the typical 46</li>
+          <li contenteditable="true">Not a single broken gene — it is a <strong>gene dosage disorder</strong>: excess chromosomal material disrupts hundreds of pathways simultaneously <span class="c">[8]</span></li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <text x="80" y="14" text-anchor="middle" fill="#7d94b8" font-size="11" font-family="Jost">Chromosome 21</text>
+          <rect x="18" y="22" width="26" height="72" rx="13" fill="rgba(0,212,190,.2)" stroke="rgba(0,212,190,.65)" stroke-width="1.5"/>
+          <rect x="26" y="50" width="14" height="10" rx="2" fill="rgba(0,212,190,.5)"/>
+          <rect x="58" y="22" width="26" height="72" rx="13" fill="rgba(0,212,190,.2)" stroke="rgba(0,212,190,.65)" stroke-width="1.5"/>
+          <rect x="66" y="50" width="14" height="10" rx="2" fill="rgba(0,212,190,.5)"/>
+          <text x="52" y="108" text-anchor="middle" fill="#7d94b8" font-size="10" font-family="Jost">Normal · 2 copies</text>
+          <text x="80" y="124" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="20" font-weight="bold">+</text>
+          <rect x="55" y="133" width="26" height="22" rx="11" fill="rgba(255,107,157,.25)" stroke="rgba(255,107,157,.8)" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="68" y="162" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="10" font-family="Jost">extra copy</text>
+        </svg>
+        <p style="font-size:13px;color:var(--dim);text-align:center" contenteditable="true">Trisomy 21 = three copies of the smallest human autosome</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 3: PREVALENCE ─── -->
+<div class="slide" id="s3">
+  <div class="slnum">03</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Introduction</span></div>
+  <h1 class="stitle" contenteditable="true">Genetic Prevalence</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="srow">
+      <div class="sbox"><span class="snum" contenteditable="true">1 in 700</span><div class="slabel" contenteditable="true">Live births affected worldwide <span class="c">[2]</span></div></div>
+      <div class="sbox"><span class="snum" contenteditable="true">6M+</span><div class="slabel" contenteditable="true">Individuals living with Down Syndrome globally <span class="c">[5]</span></div></div>
+      <div class="sbox"><span class="snum" contenteditable="true">80%</span><div class="slabel" contenteditable="true">of cases born to mothers under 35 <span class="c">[10]</span></div></div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="ctitle" contenteditable="true">Maternal Age &amp; Risk Increase</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px">
+        <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06)">
+          <div style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc)" contenteditable="true">1 in 1,500</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px" contenteditable="true">Mothers &lt; 25 <span class="c">[6]</span></div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06)">
+          <div style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc2)" contenteditable="true">1 in 350</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px" contenteditable="true">Age 35 <span class="c">[6]</span></div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06)">
+          <div style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc2)" contenteditable="true">1 in 100</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px" contenteditable="true">Age 40 <span class="c">[6]</span></div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06)">
+          <div style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc3)" contenteditable="true">1 in 30</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px" contenteditable="true">Age 45+ <span class="c">[6]</span></div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin-top:14px;line-height:1.55" contenteditable="true">Down Syndrome affects all ethnicities, genders, and socioeconomic groups equally. However, because younger mothers give birth far more frequently, most affected children are born to mothers under 35. <span class="c">[4]</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 4: SYMPTOMS ─── -->
+<div class="slide" id="s4">
+  <div class="slnum">04</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Introduction</span></div>
+  <h1 class="stitle" contenteditable="true">Physical &amp; Physiological Symptoms</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="tc">
+      <div class="card">
+        <div class="ctitle" contenteditable="true">Physical Features</div>
+        <ul class="bl">
+          <li contenteditable="true">Flattened facial profile; upward-slanting almond-shaped eyes <span class="c">[9]</span></li>
+          <li contenteditable="true">Smaller head, ears, and mouth; short stature</li>
+          <li contenteditable="true"><strong>Hypotonia</strong> — low muscle tone throughout the body</li>
+          <li contenteditable="true">Broad hands with single palmar crease; short fingers</li>
+          <li contenteditable="true">Protruding tongue; flat nasal bridge</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="ctitle" contenteditable="true">Physiological Concerns</div>
+          <ul class="bl">
+            <li contenteditable="true"><strong>40–50%</strong> born with congenital heart defects (atrioventricular septal defects) <span class="c">[13]</span></li>
+            <li contenteditable="true">Thyroid dysfunction, GI abnormalities, hearing/vision impairment <span class="c">[14]</span></li>
+            <li contenteditable="true">Significantly elevated risk of <strong>early-onset Alzheimer's disease</strong> <span class="c">[7]</span></li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:rgba(77,168,255,.3)">
+          <div class="ctitle" style="color:var(--acc2)" contenteditable="true">Cognitive Profile</div>
+          <p style="font-size:14px;color:var(--dim);line-height:1.55" contenteditable="true">Most individuals experience <strong style="color:var(--txt)">mild to moderate intellectual disability</strong>, though severity varies considerably. Speech/language development is typically delayed. <span class="c">[11]</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 5: CHROMOSOME 21 & GENES ─── -->
+<div class="slide" id="s5">
+  <div class="slnum">05</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Genetics &amp; Inheritance</span></div>
+  <h1 class="stitle" contenteditable="true">Chromosome 21 &amp; Key Genes</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <p class="ssub" contenteditable="true">Down Syndrome is not caused by a single gene mutation. An <strong style="color:var(--txt)">extra copy of chromosome 21</strong> — the smallest human autosome (~200–300 genes) — causes overexpression of multiple genes simultaneously, disrupting development on many fronts. <span class="c">[8],[24]</span></p>
+    <div style="flex:1;display:grid;grid-template-columns:160px 1fr;gap:20px">
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+        <svg width="100" height="140" viewBox="0 0 100 140">
+          <rect x="14" y="8" width="22" height="60" rx="11" fill="rgba(0,212,190,.2)" stroke="rgba(0,212,190,.6)" stroke-width="1.5"/>
+          <rect x="20" y="30" width="12" height="8" rx="2" fill="rgba(0,212,190,.5)"/>
+          <rect x="44" y="8" width="22" height="60" rx="11" fill="rgba(0,212,190,.2)" stroke="rgba(0,212,190,.6)" stroke-width="1.5"/>
+          <rect x="50" y="30" width="12" height="8" rx="2" fill="rgba(0,212,190,.5)"/>
+          <text x="50" y="82" text-anchor="middle" fill="#7d94b8" font-size="9" font-family="Jost">Normal: 2×</text>
+          <text x="50" y="98" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="18">+</text>
+          <rect x="30" y="106" width="22" height="28" rx="11" fill="rgba(255,107,157,.25)" stroke="rgba(255,107,157,.8)" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="50" y="144" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="9" font-family="Jost">Trisomy 21</text>
+        </svg>
+        <p style="font-size:11px;color:var(--dim);text-align:center" contenteditable="true">Chr. 21 — smallest human autosome</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card" style="border-color:rgba(0,212,190,.3)">
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px">
+            <span style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc)" contenteditable="true">APP</span>
+            <span style="font-size:11px;font-style:italic;color:var(--dim)" contenteditable="true">Amyloid Precursor Protein gene · Chr 21q21.3</span>
+          </div>
+          <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true">Overexpressed in DS → excess amyloid-beta peptide production → accumulation of amyloid plaques → early-onset Alzheimer's disease in nearly all individuals over 40. <span class="c">[7]</span></p>
+        </div>
+        <div class="card" style="border-color:rgba(77,168,255,.3)">
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px">
+            <span style="font-family:var(--hf);font-size:22px;font-weight:700;color:var(--acc2)" contenteditable="true">DYRK1A</span>
+            <span style="font-size:11px;font-style:italic;color:var(--dim)" contenteditable="true">Dual-Specificity Tyrosine Kinase 1A · Chr 21q22.13</span>
+          </div>
+          <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true">Regulates brain cell proliferation and synaptic plasticity. Overexpression disrupts neurogenesis timing during fetal development → intellectual disability and cognitive delays. <span class="c">[11]</span></p>
+        </div>
+        <div class="card">
+          <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true">Other implicated genes: <strong style="color:var(--txt)">SOD1</strong> (oxidative stress), <strong style="color:var(--txt)">HMGN1</strong> (chromatin regulation), <strong style="color:var(--txt)">ERG</strong> (elevated leukemia risk). Dosage imbalance of all contributes to the overall phenotype. <span class="c">[22]</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 6: PATTERNS OF INHERITANCE ─── -->
+<div class="slide" id="s6">
+  <div class="slnum">06</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Genetics &amp; Inheritance</span></div>
+  <h1 class="stitle" contenteditable="true">Patterns of Inheritance</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="icards">
+      <div class="icard a">
+        <div class="ipct" contenteditable="true">~95%</div>
+        <div class="iname" contenteditable="true">Free Trisomy 21</div>
+        <div class="idesc" contenteditable="true">Caused by <strong>nondisjunction</strong> during meiosis I or II — chromosome 21 pairs fail to separate, producing a gamete with 2 copies. Upon fertilization the zygote has 47 chromosomes total. <strong>Sporadic — not inherited.</strong> <span class="c">[8]</span></div>
+      </div>
+      <div class="icard b">
+        <div class="ipct" contenteditable="true">~4%</div>
+        <div class="iname" contenteditable="true">Robertsonian Translocation</div>
+        <div class="idesc" contenteditable="true">Chromosome 21 material fuses to another chromosome (usually chr. 14). Carrier parent appears phenotypically normal but can pass the derivative chromosome to offspring. <strong>The only heritable form of Down Syndrome.</strong> <span class="c">[12]</span></div>
+      </div>
+      <div class="icard c">
+        <div class="ipct" contenteditable="true">1–2%</div>
+        <div class="iname" contenteditable="true">Mosaic Down Syndrome</div>
+        <div class="idesc" contenteditable="true">Nondisjunction occurs <em>after</em> fertilization during early mitotic cell division. Only <em>some</em> cells carry the extra chromosome. Features tend to be milder. <strong>Sporadic — not inherited.</strong> <span class="c">[2]</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;border-color:rgba(0,212,190,.25);background:rgba(0,212,190,.04)">
+      <p style="font-size:13px;color:var(--dim);line-height:1.55" contenteditable="true">⚠ Clinical note: When Down Syndrome results from Robertsonian translocation, <strong style="color:var(--txt)">karyotyping of both parents is recommended</strong> to identify carrier status and accurately assess recurrence risk in future pregnancies. <span class="c">[12]</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 7: PEDIGREE CHART ─── -->
+<div class="slide" id="s7">
+  <div class="slnum">07</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Genetics &amp; Inheritance</span></div>
+  <h1 class="stitle" contenteditable="true">Pedigree Chart</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <p class="ssub" contenteditable="true">Robertsonian Translocation Down Syndrome — the only heritable form. A phenotypically normal carrier parent harbors a balanced translocation and can pass it to offspring, producing unbalanced Trisomy 21. <span class="c">[12]</span></p>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center">
+      <svg width="660" height="270" viewBox="0 0 660 270" font-family="Jost,sans-serif">
+        <!-- Generation labels -->
+        <text x="18" y="92" fill="#7d94b8" font-size="13" font-weight="500">Gen I</text>
+        <text x="18" y="222" fill="#7d94b8" font-size="13" font-weight="500">Gen II</text>
+        <!-- Gen I: Father (normal square) -->
+        <rect x="195" y="62" width="52" height="52" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(0,212,190,.7)" stroke-width="2"/>
+        <text x="221" y="130" text-anchor="middle" fill="#7d94b8" font-size="12">Father</text>
+        <text x="221" y="145" text-anchor="middle" fill="#7d94b8" font-size="11">(Normal)</text>
+        <!-- Mating line -->
+        <line x1="247" y1="88" x2="350" y2="88" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <!-- Mother (carrier circle — half filled) -->
+        <circle cx="378" cy="88" r="26" fill="rgba(255,255,255,.03)" stroke="rgba(77,168,255,.7)" stroke-width="2"/>
+        <path d="M378 62 A26 26 0 0 1 378 114 Z" fill="rgba(77,168,255,.42)"/>
+        <text x="378" y="130" text-anchor="middle" fill="#7d94b8" font-size="12">Mother</text>
+        <text x="378" y="145" text-anchor="middle" fill="rgba(77,168,255,.85)" font-size="11">(Carrier)</text>
+        <!-- Vertical down from mating line midpoint -->
+        <line x1="299" y1="88" x2="299" y2="158" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <!-- Sibship horizontal -->
+        <line x1="108" y1="158" x2="510" y2="158" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <!-- Child 1: normal female (empty circle) -->
+        <line x1="128" y1="158" x2="128" y2="178" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <circle cx="128" cy="204" r="26" fill="rgba(255,255,255,.03)" stroke="rgba(0,212,190,.65)" stroke-width="2"/>
+        <text x="128" y="244" text-anchor="middle" fill="#7d94b8" font-size="11">Unaffected</text>
+        <!-- Child 2: carrier female (half-filled circle) -->
+        <line x1="299" y1="158" x2="299" y2="178" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <circle cx="299" cy="204" r="26" fill="rgba(255,255,255,.03)" stroke="rgba(77,168,255,.7)" stroke-width="2"/>
+        <path d="M299 178 A26 26 0 0 1 299 230 Z" fill="rgba(77,168,255,.42)"/>
+        <text x="299" y="244" text-anchor="middle" fill="rgba(77,168,255,.85)" font-size="11">Carrier</text>
+        <!-- Child 3: affected male (filled square) -->
+        <line x1="490" y1="158" x2="490" y2="178" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <rect x="464" y="178" width="52" height="52" rx="4" fill="rgba(255,107,157,.52)" stroke="rgba(255,107,157,.9)" stroke-width="2"/>
+        <text x="490" y="244" text-anchor="middle" fill="rgba(255,107,157,.9)" font-size="11">Trisomy 21</text>
+        <text x="490" y="258" text-anchor="middle" fill="rgba(255,107,157,.7)" font-size="11">(Affected)</text>
+        <!-- Legend -->
+        <rect x="548" y="58" width="15" height="15" rx="2" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+        <text x="570" y="70" fill="#7d94b8" font-size="11">= Male</text>
+        <circle cx="555" cy="94" r="7.5" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+        <text x="570" y="98" fill="#7d94b8" font-size="11">= Female</text>
+        <circle cx="555" cy="120" r="7.5" fill="rgba(255,255,255,.03)" stroke="rgba(77,168,255,.65)" stroke-width="1.5"/>
+        <path d="M555 112.5 A7.5 7.5 0 0 1 555 127.5 Z" fill="rgba(77,168,255,.42)"/>
+        <text x="570" y="124" fill="rgba(77,168,255,.8)" font-size="11">= Carrier</text>
+        <rect x="547" y="138" width="15" height="15" rx="2" fill="rgba(255,107,157,.52)" stroke="rgba(255,107,157,.9)" stroke-width="1.5"/>
+        <text x="570" y="150" fill="rgba(255,107,157,.8)" font-size="11">= Affected</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 8: NONDISJUNCTION ─── -->
+<div class="slide" id="s8">
+  <div class="slnum">08</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Molecular Mechanism</span></div>
+  <h1 class="stitle" contenteditable="true">Type of Mutation: Nondisjunction</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="tc">
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <ul class="bl">
+          <li contenteditable="true"><strong>Nondisjunction</strong> — failure of chromosome 21 pairs to separate during <strong>Meiosis I</strong> (homologous chromosomes) or <strong>Meiosis II</strong> (sister chromatids) <span class="c">[8]</span></li>
+          <li contenteditable="true">Results in a gamete carrying <strong>two copies</strong> of chromosome 21; when fertilized, the zygote has 47 chromosomes</li>
+          <li contenteditable="true">~<strong>90–95%</strong> of nondisjunction events are of <strong>maternal origin</strong> — occurring in the egg <span class="c">[10]</span></li>
+          <li contenteditable="true"><strong>75%</strong> of maternal nondisjunction occurs during <strong>Meiosis I</strong>, when homologous chromosome 21 pairs fail to segregate <span class="c">[10]</span></li>
+          <li contenteditable="true"><strong>Gene dosage imbalance</strong>: 3 copies of chr. 21 genes rather than 2 simultaneously disrupts hundreds of biochemical and developmental pathways <span class="c">[8]</span></li>
+        </ul>
+        <div class="card" style="border-color:rgba(255,107,157,.25);background:rgba(255,107,157,.04);margin-top:4px">
+          <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true">Key concept: This is not a <em>sequence</em> mutation — the DNA code of chromosome 21 is completely normal. It is purely a <strong style="color:var(--txt)">copy number error</strong>: too much of the right thing in the wrong quantity.</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center">
+        <svg width="270" height="250" viewBox="0 0 270 250" font-family="Jost,sans-serif">
+          <text x="60" y="16" text-anchor="middle" fill="rgba(0,212,190,.8)" font-size="11" font-weight="600">Normal</text>
+          <text x="200" y="16" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="11" font-weight="600">Nondisjunction</text>
+          <!-- Normal parent cell -->
+          <rect x="22" y="22" width="76" height="32" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+          <circle cx="42" cy="38" r="7" fill="rgba(0,212,190,.35)" stroke="rgba(0,212,190,.7)" stroke-width="1"/>
+          <circle cx="58" cy="38" r="7" fill="rgba(0,212,190,.35)" stroke="rgba(0,212,190,.7)" stroke-width="1"/>
+          <circle cx="74" cy="38" r="7" fill="rgba(0,212,190,.35)" stroke="rgba(0,212,190,.7)" stroke-width="1"/>
+          <line x1="34" y1="54" x2="18" y2="78" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <line x1="86" y1="54" x2="102" y2="78" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <circle cx="18" cy="92" r="15" fill="rgba(255,255,255,.03)" stroke="rgba(0,212,190,.6)" stroke-width="1.5"/>
+          <circle cx="10" cy="89" r="5" fill="rgba(0,212,190,.5)"/><circle cx="22" cy="89" r="5" fill="rgba(0,212,190,.5)"/>
+          <circle cx="102" cy="92" r="15" fill="rgba(255,255,255,.03)" stroke="rgba(0,212,190,.6)" stroke-width="1.5"/>
+          <circle cx="94" cy="89" r="5" fill="rgba(0,212,190,.5)"/><circle cx="106" cy="89" r="5" fill="rgba(0,212,190,.5)"/>
+          <text x="60" y="124" text-anchor="middle" fill="rgba(0,212,190,.7)" font-size="10">1 copy each</text>
+          <text x="60" y="136" text-anchor="middle" fill="rgba(0,212,190,.7)" font-size="10">✓ Normal</text>
+          <!-- ND parent cell -->
+          <rect x="160" y="22" width="76" height="32" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+          <circle cx="180" cy="38" r="7" fill="rgba(255,107,157,.35)" stroke="rgba(255,107,157,.7)" stroke-width="1"/>
+          <circle cx="196" cy="38" r="7" fill="rgba(255,107,157,.35)" stroke="rgba(255,107,157,.7)" stroke-width="1"/>
+          <circle cx="212" cy="38" r="7" fill="rgba(255,107,157,.35)" stroke="rgba(255,107,157,.7)" stroke-width="1"/>
+          <!-- Both chromosomes go same direction -->
+          <line x1="172" y1="54" x2="162" y2="78" stroke="rgba(255,107,157,.5)" stroke-width="1.5"/>
+          <line x1="224" y1="54" x2="238" y2="78" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <!-- Gamete with 2 copies -->
+          <circle cx="160" cy="92" r="17" fill="rgba(255,107,157,.1)" stroke="rgba(255,107,157,.7)" stroke-width="1.5"/>
+          <circle cx="150" cy="88" r="5" fill="rgba(255,107,157,.6)"/>
+          <circle cx="163" cy="88" r="5" fill="rgba(255,107,157,.6)"/>
+          <circle cx="156" cy="100" r="5" fill="rgba(255,107,157,.6)"/>
+          <!-- Empty gamete -->
+          <circle cx="238" cy="92" r="15" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+          <text x="238" y="97" text-anchor="middle" fill="rgba(255,255,255,.2)" font-size="18">∅</text>
+          <text x="198" y="124" text-anchor="middle" fill="rgba(255,107,157,.8)" font-size="10">2 copies / 0 copies</text>
+          <!-- Arrow to fertilization -->
+          <line x1="160" y1="110" x2="160" y2="152" stroke="rgba(255,107,157,.4)" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="175" y="148" fill="rgba(255,255,255,.25)" font-size="10">+ normal sperm</text>
+          <!-- Trisomy 21 zygote -->
+          <circle cx="160" cy="180" r="26" fill="rgba(255,107,157,.12)" stroke="rgba(255,107,157,.85)" stroke-width="2"/>
+          <circle cx="148" cy="174" r="5.5" fill="rgba(255,107,157,.65)"/>
+          <circle cx="163" cy="174" r="5.5" fill="rgba(255,107,157,.65)"/>
+          <circle cx="155" cy="188" r="5.5" fill="rgba(255,107,157,.65)"/>
+          <text x="160" y="220" text-anchor="middle" fill="rgba(255,107,157,.9)" font-size="11" font-weight="600">Trisomy 21 Zygote</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 9: PROTEINS ─── -->
+<div class="slide" id="s9">
+  <div class="slnum">09</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Molecular Mechanism</span></div>
+  <h1 class="stitle" contenteditable="true">Key Proteins: APP &amp; DYRK1A</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="pcards">
+      <div class="pcard a">
+        <div class="pname" contenteditable="true">APP</div>
+        <div class="pfull" contenteditable="true">Amyloid Precursor Protein</div>
+        <div class="hr"></div>
+        <p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:7px" contenteditable="true">Normal Function in Healthy Adults:</p>
+        <ul class="bl" style="font-size:13px">
+          <li contenteditable="true">Neuronal growth and differentiation</li>
+          <li contenteditable="true">Synaptic formation and repair</li>
+          <li contenteditable="true">Cell-to-cell communication in the brain <span class="c">[7]</span></li>
+        </ul>
+        <div class="hr"></div>
+        <p style="font-size:13px;font-weight:600;color:var(--acc);margin-bottom:7px" contenteditable="true">In Down Syndrome (3 copies):</p>
+        <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true"><strong>Overexpression</strong> → excess amyloid-beta peptide cleavage → plaques accumulate in the brain → Alzheimer's-like neuropathology in virtually all individuals with DS over age 40. <span class="c">[7]</span></p>
+      </div>
+      <div class="pcard b">
+        <div class="pname" contenteditable="true">DYRK1A</div>
+        <div class="pfull" contenteditable="true">Dual-Specificity Tyrosine Phosphorylation-Regulated Kinase 1A</div>
+        <div class="hr"></div>
+        <p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:7px" contenteditable="true">Normal Function in Healthy Adults:</p>
+        <ul class="bl" style="font-size:13px">
+          <li contenteditable="true">Regulates brain cell proliferation</li>
+          <li contenteditable="true">Controls neurogenesis timing during fetal development</li>
+          <li contenteditable="true">Maintains synaptic plasticity and neural circuit formation <span class="c">[15]</span></li>
+        </ul>
+        <div class="hr"></div>
+        <p style="font-size:13px;font-weight:600;color:var(--acc2);margin-bottom:7px" contenteditable="true">In Down Syndrome (3 copies):</p>
+        <p style="font-size:13px;color:var(--dim);line-height:1.5" contenteditable="true"><strong>Overexpression</strong> → dysregulated kinase activity → disrupted neurogenesis and reduced synaptic plasticity → intellectual disability and cognitive delays. <span class="c">[11]</span></p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;border-color:rgba(255,107,157,.2)">
+      <p style="font-size:13px;color:var(--dim);line-height:1.55" contenteditable="true">Core insight: These proteins are <em>not broken or malformed</em> — they function normally. It is their <strong style="color:var(--txt)">excess dosage</strong> that derails development. This distinguishes chromosomal disorders from typical single-gene mutations. <span class="c">[8]</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 10: SYMPTOM LINK ─── -->
+<div class="slide" id="s10">
+  <div class="slnum">10</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Molecular Mechanism</span></div>
+  <h1 class="stitle" contenteditable="true">Molecular → Physical: The Symptom Link</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="tc" style="flex:1">
+      <div class="card" style="border-color:rgba(0,212,190,.3);display:flex;flex-direction:column;gap:7px">
+        <div class="ctitle" contenteditable="true">APP Overexpression → Alzheimer's</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc)"></div><span style="font-size:13px" contenteditable="true">3 copies of APP gene → overexpressed</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc);opacity:.7"></div><span style="font-size:13px" contenteditable="true">↑ Amyloid Precursor Protein production</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc2)"></div><span style="font-size:13px" contenteditable="true">↑ Amyloid-beta peptide cleavage &amp; release</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc2);opacity:.7"></div><span style="font-size:13px" contenteditable="true">Amyloid plaques accumulate in the brain</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep last"><div class="fdot" style="background:var(--acc3)"></div><span style="font-size:13px;color:var(--acc)" contenteditable="true">→ <strong>Early-onset Alzheimer's disease.</strong> Virtually ALL individuals with DS over 40 develop Alzheimer's neuropathology. <span class="c">[7]</span></span></div>
+      </div>
+      <div class="card" style="border-color:rgba(77,168,255,.3);display:flex;flex-direction:column;gap:7px">
+        <div class="ctitle" style="color:var(--acc2)" contenteditable="true">DYRK1A Overexpression → Cognitive Disability</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc2)"></div><span style="font-size:13px" contenteditable="true">3 copies of DYRK1A → overexpressed kinase</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc2);opacity:.7"></div><span style="font-size:13px" contenteditable="true">Dysregulated brain cell proliferation signals</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc)"></div><span style="font-size:13px" contenteditable="true">Impaired neurogenesis timing during fetal brain development</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fdot" style="background:var(--acc);opacity:.7"></div><span style="font-size:13px" contenteditable="true">Reduced synaptic plasticity &amp; neural circuit formation</span></div>
+        <div class="farrow">↓</div>
+        <div class="fstep last2"><div class="fdot" style="background:var(--acc2)"></div><span style="font-size:13px;color:var(--acc2)" contenteditable="true">→ <strong>Intellectual disability and cognitive delays</strong> characteristic of Down Syndrome. <span class="c">[15]</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 11: DIAGNOSIS ─── -->
+<div class="slide" id="s11">
+  <div class="slnum">11</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Diagnosis, Treatment &amp; Future</span></div>
+  <h1 class="stitle" contenteditable="true">Diagnosis</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="tc">
+      <div class="card">
+        <div class="ctitle" contenteditable="true">Prenatal Screening</div>
+        <ul class="bl">
+          <li contenteditable="true"><strong>Nuchal Translucency Ultrasound</strong> — measures fluid at back of fetal neck; performed in 1st trimester</li>
+          <li contenteditable="true"><strong>Maternal Serum Screening</strong> — measures AFP, hCG, and estriol biomarkers in maternal blood</li>
+          <li contenteditable="true"><strong>NIPT</strong> (Non-Invasive Prenatal Testing) — analyzes cell-free fetal DNA from maternal blood. Sensitivity <strong>&gt;99%</strong> for Trisomy 21. <span class="c">[17]</span></li>
+        </ul>
+        <div class="hr"></div>
+        <div class="ctitle" contenteditable="true">Confirmatory Diagnostic Tests</div>
+        <ul class="bl">
+          <li contenteditable="true"><strong>Amniocentesis</strong> — amniotic fluid sampled at 15–20 weeks; followed by karyotyping <span class="c">[16]</span></li>
+          <li contenteditable="true"><strong>Chorionic Villus Sampling (CVS)</strong> — placental tissue sample at 10–13 weeks <span class="c">[16]</span></li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="ctitle" contenteditable="true">Postnatal Diagnosis</div>
+          <ul class="bl">
+            <li contenteditable="true">Clinical features observed at birth suggest diagnosis</li>
+            <li contenteditable="true">Confirmed by <strong>cytogenetic karyotype analysis</strong> — 47 chromosomes with extra chr. 21 visually confirmed <span class="c">[2]</span></li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:rgba(0,212,190,.3);background:rgba(0,212,190,.04)">
+          <p style="font-size:13px;color:var(--dim);line-height:1.55" contenteditable="true">⚠ If Down Syndrome results from Robertsonian translocation, <strong style="color:var(--txt)">parental karyotyping is clinically recommended</strong> to identify carrier parents and accurately assess recurrence risk in future pregnancies. <span class="c">[12]</span></p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-family:var(--hf);font-size:32px;font-weight:700;color:var(--acc)" contenteditable="true">&gt;99%</div>
+          <div style="font-size:12px;color:var(--dim);margin-top:4px" contenteditable="true">NIPT sensitivity for Trisomy 21 detection <span class="c">[17]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 12: TREATMENT & RESEARCH ─── -->
+<div class="slide" id="s12">
+  <div class="slnum">12</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">Diagnosis, Treatment &amp; Future</span></div>
+  <h1 class="stitle" contenteditable="true">Treatment, Management &amp; Current Research</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div class="card">
+        <div class="ctitle" contenteditable="true">Management Strategies</div>
+        <ul class="bl" style="font-size:13px">
+          <li contenteditable="true"><strong>Early intervention</strong> — speech, physical &amp; occupational therapy from infancy <span class="c">[9]</span></li>
+          <li contenteditable="true"><strong>Cardiac surgery</strong> — corrects congenital heart defects in infancy <span class="c">[13]</span></li>
+          <li contenteditable="true">Lifelong monitoring for thyroid, sleep apnea, hearing, vision, &amp; Alzheimer's changes <span class="c">[14]</span></li>
+          <li contenteditable="true">Inclusive education and vocational support programs</li>
+        </ul>
+        <div class="hr"></div>
+        <div style="text-align:center;padding:8px">
+          <div style="font-family:var(--hf);font-size:36px;font-weight:700;color:var(--acc);line-height:1" contenteditable="true">60+</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:3px" contenteditable="true">Average life expectancy today, up from 25 in the 1980s <span class="c">[4]</span></div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(77,168,255,.3)">
+        <div class="ctitle" style="color:var(--acc2)" contenteditable="true">Current Research</div>
+        <ul class="bl" style="font-size:13px">
+          <li contenteditable="true"><strong>XIST RNA Chromosome Silencing</strong> — switching off the extra chr. 21 in affected cells. Proof-of-concept demonstrated in stem cell models <span class="c">[20]</span></li>
+          <li contenteditable="true"><strong>DYRK1A Inhibitors</strong> — normalize kinase overexpression to improve cognitive outcomes. Early-phase clinical trials underway <span class="c">[20]</span></li>
+          <li contenteditable="true"><strong>Amyloid-beta therapies</strong> — Alzheimer's drug pipeline repurposed to reduce neurodegeneration in aging adults with DS <span class="c">[7]</span></li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(255,107,157,.3)">
+        <div class="ctitle" style="color:var(--acc3)" contenteditable="true">Funding &amp; Future</div>
+        <ul class="bl" style="font-size:13px">
+          <li contenteditable="true">NIH's <strong>INCLUDE Project</strong> — large-scale coordinated multi-site DS research initiative <span class="c">[23]</span></li>
+          <li contenteditable="true">LuMind IDSC Foundation funding targeted cognitive research trials</li>
+          <li contenteditable="true">Gene therapy and chromosome silencing represent the most transformative treatments on the horizon <span class="c">[20]</span></li>
+        </ul>
+        <div class="hr"></div>
+        <p style="font-size:12px;color:var(--dim);line-height:1.5" contenteditable="true">While no cure currently exists, the research pace has accelerated dramatically over the past decade with multiple promising Phase I/II trials active.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDE 13: REFERENCES ─── -->
+<div class="slide" id="s13">
+  <div class="slnum">13</div>
+  <div class="badge"><div class="bdot"></div><span class="btxt" contenteditable="true">References</span></div>
+  <h1 class="stitle" contenteditable="true">References</h1>
+  <div class="aline"></div>
+  <div class="sbody">
+    <div class="rg">
+      <div class="ri" contenteditable="true"><span class="rn">[1]</span> Antonarakis, S. E., et al. (2020). Down syndrome. <em>Nature Reviews Disease Primers</em>, 6(1), 9. https://doi.org/10.1038/s41572-019-0143-7</div>
+      <div class="ri" contenteditable="true"><span class="rn">[2]</span> Centers for Disease Control and Prevention. (2023). <em>Facts about Down syndrome</em>. https://www.cdc.gov/ncbddd/birthdefects/downsyndrome.html</div>
+      <div class="ri" contenteditable="true"><span class="rn">[3]</span> Lejeune, J., Turpin, R., & Gautier, M. (1959). Le mongolisme. <em>Annales de Génétique</em>, 1(2), 41–49.</div>
+      <div class="ri" contenteditable="true"><span class="rn">[4]</span> National Down Syndrome Society. (2023). <em>Down syndrome facts</em>. https://www.ndss.org/about-down-syndrome/down-syndrome-facts/</div>
+      <div class="ri" contenteditable="true"><span class="rn">[5]</span> World Health Organization. (2023). <em>Down syndrome</em>. https://www.who.int/news-room/fact-sheets/detail/down-syndrome</div>
+      <div class="ri" contenteditable="true"><span class="rn">[6]</span> Morris, J. K., Mutton, D. E., & Alberman, E. (2002). <em>Journal of Medical Screening</em>, 9(1), 2–6. https://doi.org/10.1136/jms.9.1.2</div>
+      <div class="ri" contenteditable="true"><span class="rn">[7]</span> Wiseman, F. K., et al. (2015). A genetic cause of Alzheimer disease. <em>Nature Reviews Neuroscience</em>, 16(9), 564–574. https://doi.org/10.1038/nrn3983</div>
+      <div class="ri" contenteditable="true"><span class="rn">[8]</span> Asim, A., et al. (2015). Down syndrome: An insight. <em>Journal of Biomedical Science</em>, 22(1), 41. https://doi.org/10.1186/s12929-015-0138-y</div>
+      <div class="ri" contenteditable="true"><span class="rn">[9]</span> Bull, M. J. & Committee on Genetics. (2011). Health supervision for DS. <em>Pediatrics</em>, 128(2), 393–406. https://doi.org/10.1542/peds.2011-1605</div>
+      <div class="ri" contenteditable="true"><span class="rn">[10]</span> Sherman, S. L., et al. (2007). Epidemiology of Down syndrome. <em>MRDD Research Reviews</em>, 13(3), 221–227. https://doi.org/10.1002/mrdd.20157</div>
+      <div class="ri" contenteditable="true"><span class="rn">[11]</span> Rachidi, M., & Lopes, C. (2007). Mental retardation in DS. <em>Neuroscience Research</em>, 59(4), 349–369. https://doi.org/10.1016/j.neures.2007.08.007</div>
+      <div class="ri" contenteditable="true"><span class="rn">[12]</span> Mégarbané, A., et al. (2009). The 50th anniversary of trisomy 21 discovery. <em>Genetics in Medicine</em>, 11(9), 611–616. https://doi.org/10.1097/GIM.0b013e3181b2e34c</div>
+      <div class="ri" contenteditable="true"><span class="rn">[13]</span> Hickey, F., et al. (2012). Medical update for DS. <em>Advances in Pediatrics</em>, 59(1), 137–157. https://doi.org/10.1016/j.yapd.2012.04.006</div>
+      <div class="ri" contenteditable="true"><span class="rn">[14]</span> Roizen, N. J., & Patterson, D. (2003). Down's syndrome. <em>The Lancet</em>, 361(9365), 1281–1289. https://doi.org/10.1016/S0140-6736(03)12987-X</div>
+      <div class="ri" contenteditable="true"><span class="rn">[15]</span> Contestabile, A., et al. (2010). Communication breaks-down. <em>Progress in Neurobiology</em>, 91(1), 1–22. https://doi.org/10.1016/j.pneurobio.2010.01.003</div>
+      <div class="ri" contenteditable="true"><span class="rn">[16]</span> American College of Obstetricians and Gynecologists. (2016). Prenatal diagnostic testing. <em>Obstetrics & Gynecology</em>, 127(5), e108–e122. https://doi.org/10.1097/AOG.0000000000001405</div>
+      <div class="ri" contenteditable="true"><span class="rn">[17]</span> Bianchi, D. W., et al. (2014). DNA sequencing vs. standard prenatal screening. <em>New England Journal of Medicine</em>, 370(9), 799–808. https://doi.org/10.1056/NEJMoa1311037</div>
+      <div class="ri" contenteditable="true"><span class="rn">[18]</span> de Graaf, G., Buckley, F., & Skotko, B. G. (2015). Estimates of live births with DS in the US. <em>AJMG Part A</em>, 167A(4), 756–767. https://doi.org/10.1002/ajmg.a.37001</div>
+      <div class="ri" contenteditable="true"><span class="rn">[19]</span> Hermon, C., et al. (2001). Mortality in persons with Down's syndrome. <em>Annals of Human Genetics</em>, 65(2), 167–176. https://doi.org/10.1046/j.1469-1809.2001.6520167.x</div>
+      <div class="ri" contenteditable="true"><span class="rn">[20]</span> Gardiner, K. J. (2010). Molecular basis of pharmacotherapies for DS cognition. <em>Trends in Pharmacological Sciences</em>, 31(2), 66–73. https://doi.org/10.1016/j.tips.2009.10.010</div>
+      <div class="ri" contenteditable="true"><span class="rn">[21]</span> Malt, E. A., et al. (2013). Health and disease in adults with DS. <em>Tidsskrift for den Norske Legeforening</em>, 133(3), 290–294. https://doi.org/10.4045/tidsskr.12.0390</div>
+      <div class="ri" contenteditable="true"><span class="rn">[22]</span> Korbel, J. O., et al. (2009). Genetic architecture of DS phenotypes. <em>PNAS</em>, 106(29), 12031–12036. https://doi.org/10.1073/pnas.0813248106</div>
+      <div class="ri" contenteditable="true"><span class="rn">[23]</span> National Institutes of Health. (2023). <em>Down syndrome</em>. MedlinePlus. https://medlineplus.gov/downsyndrome.html</div>
+      <div class="ri" contenteditable="true"><span class="rn">[24]</span> Hattori, M., et al. (2000). DNA sequence of human chromosome 21. <em>Nature</em>, 405(6784), 311–319. https://doi.org/10.1038/35012518</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end #ss -->
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<div id="nav">
+  <button class="nbtn" id="n-prev">← Prev</button>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="dots" id="dots"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="nctr" id="nctr">1 / 13</span>
+    <button class="nbtn" id="n-next">Next →</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 13;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsEl = document.getElementById('dots');
+const nctr   = document.getElementById('nctr');
+const bprev  = document.getElementById('n-prev');
+const bnext  = document.getElementById('n-next');
+let cur = 0;
+
+// Build dots
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+// Init: show first slide
+slides.forEach((s, i) => {
+  s.style.opacity    = i === 0 ? '1' : '0';
+  s.style.pointerEvents = i === 0 ? 'all' : 'none';
+  s.style.transition = 'opacity .42s ease, transform .42s ease';
+  s.style.transform  = 'translateX(0)';
+});
+
+function goTo(n) {
+  if (n === cur || n < 0 || n >= TOTAL) return;
+  const prev = cur, fwd = n > prev;
+  cur = n;
+
+  // Exit
+  slides[prev].style.transition = 'opacity .38s ease, transform .38s ease';
+  slides[prev].style.opacity    = '0';
+  slides[prev].style.transform  = fwd ? 'translateX(-55px)' : 'translateX(55px)';
+  slides[prev].style.pointerEvents = 'none';
+  setTimeout(() => { slides[prev].style.transform = 'translateX(0)'; }, 420);
+
+  // Enter
+  slides[cur].style.transition  = 'none';
+  slides[cur].style.opacity     = '0';
+  slides[cur].style.transform   = fwd ? 'translateX(55px)' : 'translateX(-55px)';
+  slides[cur].style.pointerEvents = 'none';
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    slides[cur].style.transition = 'opacity .38s ease, transform .38s ease';
+    slides[cur].style.opacity    = '1';
+    slides[cur].style.transform  = 'translateX(0)';
+    slides[cur].style.pointerEvents = 'all';
+  }));
+
+  updateUI();
+}
+
+function updateUI() {
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i === cur));
+  nctr.textContent  = `${cur + 1} / ${TOTAL}`;
+  bprev.disabled    = cur === 0;
+  bnext.disabled    = cur === TOTAL - 1;
+}
+
+bprev.onclick = () => goTo(cur - 1);
+bnext.onclick = () => goTo(cur + 1);
+
+document.addEventListener('keydown', e => {
+  if (document.activeElement && document.activeElement.contentEditable === 'true') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(cur + 1); }
+  if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(cur - 1); }
+  if (e.key === 'Escape') document.activeElement?.blur();
+});
+
+updateUI();
+
+// ─── TOOLBAR ───
+let foc = null; // focused editable element
+
+document.querySelectorAll('[contenteditable]').forEach(el => {
+  el.addEventListener('focus',  () => { foc = el; syncToolbar(); });
+  el.addEventListener('keyup',  syncToolbar);
+  el.addEventListener('mouseup', syncToolbar);
+});
+
+function syncToolbar() {
+  if (!foc) return;
+  const cs = window.getComputedStyle(foc);
+  // Size
+  const fs = parseFloat(cs.fontSize);
+  if (!isNaN(fs)) document.getElementById('t-sz').value = Math.round(fs);
+  // Color
+  const hex = rgb2hex(cs.color);
+  if (hex) document.getElementById('t-c').value = hex;
+  // Bold / Italic
+  document.getElementById('t-b').classList.toggle('on', parseInt(cs.fontWeight) >= 600 || cs.fontWeight === 'bold');
+  document.getElementById('t-i').classList.toggle('on', cs.fontStyle === 'italic');
+  document.getElementById('t-u').classList.toggle('on', cs.textDecoration.includes('underline'));
+  // Font
+  const ff = cs.fontFamily.toLowerCase();
+  const sel = document.getElementById('t-font');
+  for (let o of sel.options) {
+    const key = o.value.split(',')[0].replace(/['"]/g,'').toLowerCase();
+    if (ff.includes(key)) { sel.value = o.value; break; }
+  }
+}
+
+function rgb2hex(rgb) {
+  const m = rgb.match(/\d+/g);
+  if (!m || m.length < 3) return null;
+  return '#' + m.slice(0,3).map(x => (+x).toString(16).padStart(2,'0')).join('');
+}
+
+// Font family
+document.getElementById('t-font').onchange = function() { if (foc) foc.style.fontFamily = this.value; };
+
+// Size controls
+function applySize(px) {
+  px = Math.max(8, Math.min(120, px));
+  document.getElementById('t-sz').value = px;
+  if (!foc) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.rangeCount && foc.contains(sel.anchorNode)) {
+    document.execCommand('fontSize', false, '7');
+    foc.querySelectorAll('font[size="7"]').forEach(f => {
+      const sp = document.createElement('span');
+      sp.style.fontSize = px + 'px';
+      while (f.firstChild) sp.appendChild(f.firstChild);
+      f.parentNode.replaceChild(sp, f);
+    });
+  } else {
+    foc.style.fontSize = px + 'px';
+  }
+}
+document.getElementById('t-sz').onchange = function() { applySize(+this.value); };
+document.getElementById('t-lg').onclick = () => { applySize((+document.getElementById('t-sz').value || 16) + 2); };
+document.getElementById('t-sm').onclick = () => { applySize((+document.getElementById('t-sz').value || 16) - 2); };
+
+// Bold
+document.getElementById('t-b').onclick = () => {
+  if (!foc) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && foc.contains(sel.anchorNode)) { document.execCommand('bold'); }
+  else { const cs = window.getComputedStyle(foc); foc.style.fontWeight = (parseInt(cs.fontWeight) >= 600 || cs.fontWeight === 'bold') ? '400' : '700'; }
+  syncToolbar();
+};
+
+// Italic
+document.getElementById('t-i').onclick = () => {
+  if (!foc) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && foc.contains(sel.anchorNode)) { document.execCommand('italic'); }
+  else { foc.style.fontStyle = window.getComputedStyle(foc).fontStyle === 'italic' ? 'normal' : 'italic'; }
+  syncToolbar();
+};
+
+// Underline
+document.getElementById('t-u').onclick = () => {
+  if (!foc) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && foc.contains(sel.anchorNode)) { document.execCommand('underline'); }
+  else { const cs = window.getComputedStyle(foc); foc.style.textDecoration = cs.textDecoration.includes('underline') ? 'none' : 'underline'; }
+  syncToolbar();
+};
+
+// Color
+document.getElementById('t-c').oninput = function() {
+  if (!foc) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && foc.contains(sel.anchorNode)) { document.execCommand('foreColor', false, this.value); }
+  else { foc.style.color = this.value; }
+};
+
+// Align
+document.getElementById('t-al').onclick = () => { if (foc) foc.style.textAlign = 'left'; };
+document.getElementById('t-ac').onclick = () => { if (foc) foc.style.textAlign = 'center'; };
+</script>
+</body>
+</html>
